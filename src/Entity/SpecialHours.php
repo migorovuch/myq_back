@@ -8,6 +8,7 @@ use App\Repository\SpecialHoursRepository;
 use DateTimeInterface;
 use Doctrine\ORM\Mapping as ORM;
 use JMS\Serializer\Annotation as Serializer;
+use Symfony\Bridge\Doctrine\IdGenerator\UuidV4Generator;
 
 /**
  * @ORM\Entity(repositoryClass=SpecialHoursRepository::class)
@@ -21,7 +22,8 @@ class SpecialHours implements EntityInterface
 
     /**
      * @ORM\Id
-     * @ORM\GeneratedValue(strategy="UUID")
+     * @ORM\GeneratedValue(strategy="CUSTOM")
+     * @ORM\CustomIdGenerator(class=UuidV4Generator::class)
      * @ORM\Column(type="guid")
      * @Serializer\Groups({"special_hours", "special_hours_id"})
      */

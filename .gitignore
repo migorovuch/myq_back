@@ -27,5 +27,5 @@
 ###< symfony/phpunit-bridge ###
 
 /public/front/
-/.php_cs.cache
+/.php-cs-fixer.cache
 /cover/
