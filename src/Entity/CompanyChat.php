@@ -6,6 +6,7 @@ use App\Model\Model\EntityInterface;
 use App\Repository\CompanyChatRepository;
 use Doctrine\ORM\Mapping as ORM;
 use JMS\Serializer\Annotation as Serializer;
+use Symfony\Bridge\Doctrine\IdGenerator\UuidV4Generator;
 
 /**
  * @ORM\Entity(repositoryClass=CompanyChatRepository::class)
@@ -16,7 +17,8 @@ class CompanyChat implements EntityInterface
 
     /**
      * @ORM\Id
-     * @ORM\GeneratedValue(strategy="UUID")
+     * @ORM\GeneratedValue(strategy="CUSTOM")
+     * @ORM\CustomIdGenerator(class=UuidV4Generator::class)
      * @ORM\Column(type="guid")
      * @Serializer\Groups({"company_chat", "company_chat_id"})
      */
