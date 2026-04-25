@@ -12,6 +12,7 @@ COPY ./docker/php-fpm/symfony.ini /usr/local/etc/php/conf.d
 COPY ./docker/php-fpm/symfony.ini /usr/local/etc/php/cli/conf.d
 COPY ./docker/php-fpm/symfony.pool.conf /usr/local/etc/php/php-fpm.d/
 COPY ./. /var/www/html/
+RUN mkdir -p /var/www/html/var && chown -R www-data:www-data /var/www/html/var
 WORKDIR /var/www/html
 
 FROM prod AS stage
@@ -22,7 +23,7 @@ RUN docker-php-ext-enable xdebug intl
 FROM stage AS dev
 #configure xdebug
 RUN sed -i "2s/.*/xdebug.mode=debug/" /usr/local/etc/php/conf.d/xdebug.ini
-RUN sed -i "4s/.*/xdebug.start_with_request=yes/" /usr/local/etc/php/conf.d/xdebug.ini
+RUN sed -i "4s/.*/xdebug.start_with_request=trigger/" /usr/local/etc/php/conf.d/xdebug.ini
 #install php-cs-fixer
 RUN curl -L https://cs.symfony.com/download/php-cs-fixer-v3.phar -o php-cs-fixer
 RUN chmod a+x php-cs-fixer
